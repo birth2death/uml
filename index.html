@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroForge Vision Pro - UML Diagrams</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+h1 {
+    color: white;
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+.diagram-section {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: slideIn 0.5s ease-out;
+}
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+h2 {
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.mermaid {
+    text-align: center;
+    margin: 20px 0;
+}
+.description {
+    background: #f7f9fc;
+    border-left: 4px solid #667eea;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+    color: #444;
+}
+.badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    margin-right: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>NeuroForge Vision Pro - UML Diagrams</h1>
+
+    <!-- Use Case Diagram -->
+    <div class="diagram-section">
+        <h2>1. Use Case Diagram</h2>
+        <div class="description">
+            <span class="badge">Main Actors</span>
+            Shows all users and external systems interacting with the system.
+        </div>
+        <div class="mermaid">
+            graph TB
+                subgraph "NeuroForge Vision Pro System"
+                    UC1[Play Game]
+                    UC2[Monitor Progress]
+                    UC3[Auto-Adjust Difficulty]
+                    UC4[Receive AI Coaching]
+                    UC5[Join Multiplayer]
+                    UC6[Collect Biometric Data]
+                    UC7[Generate Clinical Report]
+                    UC8[EHR Integration]
+                    UC9[6-Week Trend Analysis]
+                    UC10[Earn Rewards]
+                end
+
+                Player[ADHD Patient]
+                Parent[Guardian]
+                Clinician[Clinician]
+                EHR[EHR System]
+
+                Player --> UC1
+                Player --> UC5
+                Player --> UC10
+                UC1 --> UC3
+                UC1 --> UC6
+                UC6 --> UC4
+                Parent --> UC2
+                Clinician --> UC2
+                Clinician --> UC7
+                UC6 --> UC9
+                UC7 --> UC8
+                UC8 --> EHR
+                UC3 --> UC4
+
+                style Player fill:#e1f5fe
+                style Parent fill:#e1f5fe
+                style Clinician fill:#e1f5fe
+                style EHR fill:#fff3e0
+        </div>
+    </div>
+
+    <!-- Class Diagram -->
+    <div class="diagram-section">
+        <h2>2. Class Diagram</h2>
+        <div class="description">
+            <span class="badge">Core Classes</span>
+            Represents the main classes of the system and their relationships.
+        </div>
+        <div class="mermaid">
+            classDiagram
+                class Player {
+                    -String playerId
+                    -String name
+                    -int age
+                    -ADHDProfile profile
+                    -ProgressData progress
+                    +startGame()
+                    +updateFocusScore()
+                    +getRewards()
+                }
+
+                class ADHDProfile {
+                    -String severity
+                    -float baselineScore
+                    -List medications
+                    -DateTime lastAssessment
+                    +calculateAdaptiveLevel()
+                    +updateProfile()
+                }
+
+                class GameSession {
+                    -String sessionId
+                    -DateTime startTime
+                    -int duration
+                    -float focusScore
+                    -GameMode mode
+                    +initialize()
+                    +collectBiometrics()
+                    +adjustDifficulty()
+                    +endSession()
+                }
+
+                class AIAgent {
+                    -String agentId
+                    -String personality
+                    -MeshModel model
+                    -GPT4Interface gptInterface
+                    +provideCoaching()
+                    +generateResponse()
+                    +adaptPersonality()
+                    +visualizeFeedback()
+                }
+
+                class BiometricMonitor {
+                    -float eyeTracking
+                    -float handMovement
+                    -float heartRate
+                    -float attentionLevel
+                    +collectData()
+                    +processMetrics()
+                    +streamToKafka()
+                }
+
+                class AdaptiveEngine {
+                    -RLModel model
+                    -float difficultyLevel
+                    -List historyData
+                    +trainModel()
+                    +predictDifficulty()
+                    +adjustInRealTime()
+                }
+
+                class ClinicalDashboard {
+                    -List patientData
+                    -List reports
+                    -HL7Interface ehrInterface
+                    +generateReport()
+                    +visualizeTrends()
+                    +exportToEHR()
+                }
+
+                class MultiplayerManager {
+                    -PhotonEngine engine
+                    -List activeSessions
+                    -RoomSettings settings
+                    +createRoom()
+                    +joinRoom()
+                    +synchronizePlayers()
+                }
+
+                Player "1" --> "1" ADHDProfile
+                Player "1" --> "*" GameSession
+                GameSession "1" --> "1" BiometricMonitor
+                GameSession "1" --> "1" AIAgent
+                GameSession "1" --> "1" AdaptiveEngine
+                GameSession "*" --> "1" MultiplayerManager
+                ClinicalDashboard "1" --> "*" Player
+                AdaptiveEngine --> BiometricMonitor : uses data
+                AIAgent --> AdaptiveEngine : queries
+        </div>
+    </div>
+
+    <!-- Sequence Diagram -->
+    <div class="diagram-section">
+        <h2>3. Sequence Diagram</h2>
+        <div class="description">
+            <span class="badge">Game Flow</span>
+            Shows the interaction flow of real-time adaptive game sessions.
+        </div>
+        <div class="mermaid">
+            sequenceDiagram
+                participant P as Player
+                participant VC as VisionOS Client
+                participant BM as Biometric Monitor
+                participant GE as Game Engine
+                participant KS as Kafka Stream
+                participant AE as Adaptive Engine
+                participant AI as AI Agent
+                participant DB as Database
+
+                P->>VC: Start Game
+                VC->>BM: Initialize Sensors
+                VC->>GE: Create Session
+                GE->>KS: Start Event Stream
+
+                loop During Gameplay
+                    P->>VC: Game Interaction
+                    BM->>KS: Send Biometric Data
+                    KS->>AE: Calculate Metrics
+                    AE->>AE: Analyze Difficulty
+
+                    alt Focus Drop
+                        AE->>AI: Request Coaching
+                        AI->>VC: Audio/Visual Feedback
+                        AI->>GE: Adjust Difficulty
+                    else Normal Progress
+                        AE->>GE: Maintain Current Difficulty
+                    end
+
+                    GE->>VC: Updated Game State
+                    VC->>P: Render
+                end
+
+                VC->>DB: Save Session Data
+                DB->>AE: Provide Learning Data
+                AE->>AE: Update Model
+        </div>
+    </div>
+
+    <!-- Component Diagram -->
+    <div class="diagram-section">
+        <h2>4. Component Diagram</h2>
+        <div class="description">
+            <span class="badge">System Architecture</span>
+            Represents major system components and interfaces.
+        </div>
+        <div class="mermaid">
+            graph TB
+                subgraph "Frontend Layer"
+                    VC[VisionOS Client<br/>Unity 2023 LTS]
+                    AR[ARKit Integration]
+                    PE[Photon Engine]
+                    HK[HealthKit API]
+                end
+
+                subgraph "Stream Processing"
+                    KF[Apache Kafka<br/>10,000+ events/sec]
+                    FL[Apache Flink]
+                    RD[Redis Cache]
+                end
+
+                subgraph "Data Storage"
+                    IF[InfluxDB<br/>Time-series]
+                    DL[Delta Lake<br/>Versioned Data]
+                    PG[PostgreSQL<br/>User Profiles]
+                end
+
+                subgraph "AI/ML Pipeline"
+                    RL[Ray RLlib<br/>Adaptive Engine]
+                    PT[PyTorch<br/>ADHD Classifier]
+                    GP[GPT-4 Avatar<br/>Coaching]
+                    TF[TensorFlow<br/>Trend Analysis]
+                end
+
+                subgraph "Clinical Integration"
+                    CD[Clinical Dashboard]
+                    HL[HL7/FHIR<br/>Interface]
+                    RP[Report Generator]
+                end
+
+                VC --> KF
+                AR --> VC
+                PE --> VC
+                HK --> VC
+
+                KF --> FL
+                FL --> RD
+                FL --> IF
+
+                RD --> RL
+                IF --> PT
+                IF --> TF
+                DL --> TF
+                PG --> RL
+
+                RL --> GP
+                PT --> CD
+                TF --> CD
+                CD --> HL
+                CD --> RP
+
+                style VC fill:#e3f2fd
+                style KF fill:#f3e5f5
+                style IF fill:#e8f5e9
+                style RL fill:#fff3e0
+                style CD fill:#fce4ec
+        </div>
+    </div>
+
+    <!-- Activity Diagram -->
+    <div class="diagram-section">
+        <h2>5. Activity Diagram</h2>
+        <div class="description">
+            <span class="badge">Gameplay Flow</span>
+            Shows the complete activity flow of ADHD therapy game.
+        </div>
+        <div class="mermaid">
+            flowchart TD
+                Start([Start]) --> Login[Login/Load Profile]
+                Login --> SelectMode{Select Game Mode}
+
+                SelectMode -->|Story Mode| Story[Start 6-Week Campaign]
+                SelectMode -->|Multiplayer| Multi[Create/Join Room]
+                SelectMode -->|Quick Training| Quick[5-10 Min Training]
+
+                Story --> InitSession[Initialize Session]
+                Multi --> InitSession
+                Quick --> InitSession
+
+                InitSession --> BiometricStart[Activate Biometric Sensors]
+                BiometricStart --> GameLoop{Game Loop}
+
+                GameLoop --> Task[Present Task]
+                Task --> Interaction[Player Interaction]
+                Interaction --> Metrics[Collect Metrics]
+                Metrics --> Analysis[Real-time Analysis]
+
+                Analysis --> Adapt{Adaptation Needed?}
+                Adapt -->|Yes| AdjustDiff[Adjust Difficulty]
+                Adapt -->|No| Continue[Continue]
+
+                AdjustDiff --> CheckProgress{Progress Stalled?}
+                CheckProgress -->|Yes| Coaching[Provide AI Coaching]
+                CheckProgress -->|No| Continue
+
+                Coaching --> Continue
+                Continue --> CheckTime{Check Session Time}
+
+                CheckTime -->|Continue| GameLoop
+                CheckTime -->|End| SaveData[Save Data]
+
+                SaveData --> GenerateReport[Generate Report]
+                GenerateReport --> Rewards[Provide Rewards]
+                Rewards --> UpdateProfile[Update Profile]
+                UpdateProfile --> End([End])
+
+                style Start fill:#a5d6a7
+                style End fill:#ef9a9a
+                style GameLoop fill:#fff9c4
+                style Coaching fill:#ce93d8
+        </div>
+    </div>
+
+    <!-- State Diagram -->
+    <div class="diagram-section">
+        <h2>6. State Diagram</h2>
+        <div class="description">
+            <span class="badge">AI Agent States</span>
+            Represents state transitions of the 3D AI agent.
+        </div>
+        <div class="mermaid">
+            stateDiagram-v2
+                [*] --> Idle: Initialize
+
+                Idle --> Greeting: Player Approach
+                Greeting --> TaskPresentation: Greeting Complete
+
+                TaskPresentation --> Monitoring: Task Start
+                Monitoring --> Encouraging: Good Performance
+                Monitoring --> Coaching: Focus Drop
+                Monitoring --> Challenging: Too Easy
+
+                Encouraging --> Monitoring: Feedback Complete
+                Coaching --> Adjusting: Provide Coaching
+                Challenging --> Adjusting: Increase Difficulty
+
+                Adjusting --> Monitoring: Adjustment Complete
+
+                Monitoring --> Celebrating: Goal Achieved
+                Celebrating --> RewardPresentation: Celebration Animation
+                RewardPresentation --> Idle: Reward Delivered
+
+                Monitoring --> Pausing: Pause
+                Pausing --> Monitoring: Resume
+                Pausing --> [*]: Exit
+
+                state Monitoring {
+                    [*] --> CollectingData
+                    CollectingData --> AnalyzingFocus
+                    AnalyzingFocus --> EvaluatingProgress
+                    EvaluatingProgress --> CollectingData
+                }
+
+                state Coaching {
+                    [*] --> IdentifyingIssue
+                    IdentifyingIssue --> GeneratingAdvice
+                    GeneratingAdvice --> DeliveringFeedback
+                    DeliveringFeedback --> [*]
+                }
+        </div>
+    </div>
+
+    <!-- Deployment Diagram -->
+    <div class="diagram-section">
+        <h2>7. Deployment Diagram</h2>
+        <div class="description">
+            <span class="badge">System Deployment</span>
+            Shows the physical deployment architecture.
+        </div>
+        <div class="mermaid">
+            graph TB
+                subgraph "Client Side"
+                    VP[Vision Pro Device<br/>M2 Chip]
+                    VP1[visionOS 2.0+<br/>Unity Runtime]
+                end
+
+                subgraph "Edge Computing"
+                    EC[Edge Server<br/>Biometric Processing]
+                end
+
+                subgraph "Cloud Infrastructure - AWS/Azure"
+                    subgraph "Kubernetes Cluster"
+                        API[API Gateway<br/>Node.js/Express]
+                        KFK[Kafka Broker<br/>3 Nodes]
+                        FLK[Flink Cluster]
+                    end
+
+                    subgraph "Data Layer"
+                        IDB[(InfluxDB<br/>Time-series)]
+                        PDB[(PostgreSQL<br/>User Data)]
+                        DLK[(Delta Lake<br/>S3/Blob)]
+                        RDS[(Redis<br/>Cache)]
+                    end
+
+                    subgraph "ML Infrastructure"
+                        GPU[GPU Cluster<br/>NVIDIA A100]
+                        RLS[Ray Serve<br/>Model Serving]
+                        MLF[MLflow<br/>Model Registry]
+                    end
+
+                    subgraph "Monitoring"
+                        PRO[Prometheus]
+                        GRF[Grafana]
+                        SNT[Sentry]
+                    end
+                end
+
+                subgraph "External Services"
+                    GPT[OpenAI API<br/>GPT-4]
+                    EHR[Hospital EHR<br/>HL7/FHIR]
+                    CDN[CloudFront CDN<br/>Assets]
+                end
+
+                VP --> EC
+                VP1 --> EC
+                EC --> API
+                API --> KFK
+                KFK --> FLK
+                FLK --> IDB
+                FLK --> RDS
+                API --> PDB
+                API --> DLK
+
+                RDS --> GPU
+                GPU --> RLS
+                RLS --> MLF
+
+                API --> GPT
+                API --> EHR
+                VP --> CDN
+
+                API --> PRO
+                PRO --> GRF
+                API --> SNT
+
+                style VP fill:#e1f5fe
+                style GPU fill:#fff3e0
+                style EHR fill:#f3e5f5
+        </div>
+    </div>
+
+    <!-- Data Flow Diagram -->
+    <div class="diagram-section">
+        <h2>8. Data Flow Diagram</h2>
+        <div class="description">
+            <span class="badge">Data Pipeline</span>
+            Data flow from biometric data to clinical reports.
+        </div>
+        <div class="mermaid">
+            graph LR
+                subgraph "Data Sources"
+                    ET[Eye Tracking]
+                    HT[Hand Tracking]
+                    HR[Heart Rate]
+                    GM[Game Metrics]
+                end
+
+                subgraph "Processing Pipeline"
+                    KS[Kafka Stream]
+                    FL[Flink Processing]
+                    ML[ML Pipeline]
+                end
+
+                subgraph "Storage"
+                    TS[(Time-series DB)]
+                    PS[(Profile Storage)]
+                    MS[(Model Storage)]
+                end
+
+                subgraph "Analytics"
+                    RT[Real-time Analytics]
+                    BA[Batch Analytics]
+                    PA[Predictive Analytics]
+                end
+
+                subgraph "Output"
+                    AD[Adaptive Difficulty]
+                    CR[Clinical Report]
+                    PF[Player Feedback]
+                    TR[Trend Report]
+                end
+
+                ET --> KS
+                HT --> KS
+                HR --> KS
+                GM --> KS
+
+                KS --> FL
+                FL --> ML
+                FL --> TS
+
+                ML --> MS
+                ML --> PS
+
+                TS --> RT
+                TS --> BA
+                MS --> PA
+
+                RT --> AD
+                RT --> PF
+                BA --> CR
+                PA --> TR
+
+                style KS fill:#ffebee
+                style ML fill:#e8f5e9
+                style RT fill:#e3f2fd
+        </div>
+    </div>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        themeVariables: {
+            primaryColor: '#667eea',
+            primaryTextColor: '#fff',
+            primaryBorderColor: '#5a67d8',
+            lineColor: '#5a67d8',
+            secondaryColor: '#764ba2',
+            tertiaryColor: '#f7f9fc'
+        }
+    });
+</script>
+
+</body>
+</html>
